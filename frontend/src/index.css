@@ -1,0 +1,156 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+
+:root {
+  /* Core Palette */
+  --black:         #0A0F1C;
+  --black-2:       #0d1526;
+  --black-3:       #111d33;
+  --black-4:       #162240;
+  --royal:         #1C4EFF;
+  --royal-2:       #2a5cff;
+  --royal-dim:     rgba(28, 78, 255, 0.14);
+  --royal-glow:    rgba(28, 78, 255, 0.30);
+  --silver:        #F8FAFC;
+  --silver-2:      rgba(248, 250, 252, 0.80);
+  --silver-3:      rgba(248, 250, 252, 0.50);
+  --silver-4:      rgba(248, 250, 252, 0.22);
+  --silver-5:      rgba(248, 250, 252, 0.08);
+  --silver-6:      rgba(248, 250, 252, 0.04);
+  --gold:          #D4AF37;
+  --gold-light:    #e8ca6a;
+  --gold-pale:     #f0dfa0;
+  --gold-dim:      rgba(212, 175, 55, 0.15);
+  --gold-glow:     rgba(212, 175, 55, 0.30);
+  --green:         #22c55e;
+  --green-dim:     rgba(34, 197, 94, 0.12);
+  --red:           #ef4444;
+
+  /* Borders */
+  --border-gold:   rgba(212, 175, 55, 0.25);
+  --border-silver: rgba(248, 250, 252, 0.08);
+  --border-royal:  rgba(28, 78, 255, 0.22);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'Outfit', system-ui, sans-serif;
+
+  /* Layout */
+  --radius:    16px;
+  --radius-sm: 10px;
+  --radius-xs: 6px;
+  --max-w:     1280px;
+
+  /* Motion */
+  --ease:      cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-std:  cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Shadows */
+  --shadow-deep:   0 32px 80px rgba(0, 0, 0, 0.75);
+  --shadow-gold:   0 8px 40px rgba(212, 175, 55, 0.20);
+  --shadow-royal:  0 8px 32px rgba(28, 78, 255, 0.28);
+  --shadow-card:   0 4px 40px rgba(0, 0, 0, 0.55);
+
+  font-size: 16px;
+  color-scheme: dark;
+}
+
+/* ─── RESET ─── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--silver);
+  background: var(--black);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  border: none;
+}
+
+/* ─── TYPOGRAPHY ─── */
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+  color: var(--silver);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+p { color: var(--silver-3); line-height: 1.75; }
+a { color: inherit; text-decoration: none; }
+button { font-family: var(--font-body); cursor: pointer; }
+input, select, textarea { font-family: var(--font-body); }
+
+/* ─── SELECTION ─── */
+::selection {
+  background: var(--gold-dim);
+  color: var(--gold-light);
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--black-4); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+/* ─── FOCUS ─── */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: var(--radius-xs);
+}
+
+/* ─── KEYFRAMES ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes cardReveal {
+  from { opacity: 0; transform: translateY(40px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+
+@keyframes shimmer {
+  from { transform: translateX(-100%) skewX(-15deg); }
+  to   { transform: translateX(300%)  skewX(-15deg); }
+}
+
+@keyframes goldPulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--gold-glow); }
+  50%       { box-shadow: 0 0 0 8px transparent;     }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0);     }
+}
